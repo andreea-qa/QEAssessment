@@ -1,5 +1,23 @@
 # QEAssessment
 
+<!-- TEST-RUNS:START -->
+## Test run history
+
+### 2026-12-10 11:50 - `local` - PASSED
+
+Total: 6, Passed: 4, Failed: 0, Skipped: 2, Duration: 9.7s
+
+| Test | Result | Duration | Notes |
+|---|---|---|---|
+| `RateLimitTests.Translate_ExceedingRateLimit_Returns429AfterSuccessfulRequests` | Skipped | 0.0s | Environment 'local' has no rate limit. |
+| `TranslateEndpointTests.Translate_PayloadOverCharLimit_IsRejected` | Skipped | 0.0s | Environment 'local' has no character limit. |
+| `TranslateEndpointTests.Translate_WithValidPayload_ReturnsTranslatedText` | Passed | 2.1s |  |
+| `TranslateEndpointTests.Translate_WithMissingQ_IsRejected` | Passed | 2.1s |  |
+| `TranslateEndpointTests.Translate_WithInvalidFields_IsRejected(text: "Hello!", source: "en", target: "zz")` | Passed | 2.1s |  |
+| `TranslateEndpointTests.Translate_WithInvalidFields_IsRejected(text: "", source: "en", target: "es")` | Passed | 2.2s |  |
+<!-- TEST-RUNS:END -->
+
+
 xUnit (net10.0) black-box tests for the LibreTranslate `POST /translate` endpoint, based on
 <https://docs.libretranslate.com/guides/api_usage/>.
 
@@ -30,7 +48,7 @@ dotnet test LibreTranslate.Api.Tests                                  # public
 
 Tests that don't apply to an environment (or lack a required key) are skipped with a reason.
 
-## Test results
+## Earlier manual results (before automated history)
 
 ### local (`http://localhost:5000/`)
 
