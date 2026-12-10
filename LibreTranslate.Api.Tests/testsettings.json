@@ -1,0 +1,17 @@
+{
+  "DefaultEnvironment": "local",
+  "Environments": {
+    "local": {
+      "BaseUrl": "http://localhost:5000/",
+      "ApiKeyRequired": false,
+      "ApiKey": null,
+      "CharLimit": null
+    },
+    "public": {
+      "BaseUrl": "https://libretranslate.com/",
+      "ApiKeyRequired": true,
+      "ApiKey": null,
+      "CharLimit": 5000
+    }
+  }
+}
