@@ -5,13 +5,22 @@
       "BaseUrl": "http://localhost:5000/",
       "ApiKeyRequired": false,
       "ApiKey": null,
-      "CharLimit": null
+      "CharLimit": null,
+      "RateLimit": null
+    },
+    "local-limited": {
+      "BaseUrl": "http://localhost:5001/",
+      "ApiKeyRequired": false,
+      "ApiKey": null,
+      "CharLimit": 5000,
+      "RateLimit": 10
     },
     "public": {
       "BaseUrl": "https://libretranslate.com/",
       "ApiKeyRequired": true,
       "ApiKey": null,
-      "CharLimit": 5000
+      "CharLimit": 5000,
+      "RateLimit": null
     }
   }
 }

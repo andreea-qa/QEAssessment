@@ -27,6 +27,11 @@ public sealed class TranslateApiClient : IDisposable
             payload["api_key"] = apiKey;
         }
 
+        return await PostAsync(payload);
+    }
+
+    public async Task<ApiResponse> PostAsync(IDictionary<string, object> payload)
+    {
         var message = await _http.PostAsJsonAsync("translate", payload);
         return new ApiResponse(message, await message.Content.ReadAsStringAsync());
     }

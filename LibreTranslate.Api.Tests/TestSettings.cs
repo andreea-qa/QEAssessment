@@ -13,6 +13,9 @@ public sealed class EnvironmentSettings
 
     /// <summary>Max characters per request; null means the server enforces no limit.</summary>
     public int? CharLimit { get; init; }
+
+    /// <summary>Max requests per minute; null means the server enforces no rate limit.</summary>
+    public int? RateLimit { get; init; }
 }
 
 public sealed class TestSettingsFile
@@ -48,6 +51,8 @@ public static class TestSettings
     public static bool ApiKeyRequired => Selected.Settings.ApiKeyRequired;
 
     public static int? CharLimit => Selected.Settings.CharLimit;
+
+    public static int? RateLimit => Selected.Settings.RateLimit;
 
     public static string? ApiKey { get; } =
         Environment.GetEnvironmentVariable(ApiKeyVariable) is { Length: > 0 } key

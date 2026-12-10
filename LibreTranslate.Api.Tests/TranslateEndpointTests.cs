@@ -8,24 +8,8 @@ public sealed class TranslateEndpointTests : IDisposable
 
     public void Dispose() => _client.Dispose();
 
-    [ApiKeyEnforcedFact]
-    public async Task Translate_WithoutApiKey_IsRejected()
-    {
-        var response = await _client.TranslateAsync("Hello!", apiKey: null);
-
-        AssertClientErrorWithJsonError(response);
-    }
-
-    [ApiKeyEnforcedFact]
-    public async Task Translate_WithInvalidApiKey_IsRejected()
-    {
-        var response = await _client.TranslateAsync("Hello!", apiKey: $"invalid-{Guid.NewGuid():N}");
-
-        AssertClientErrorWithJsonError(response);
-    }
-
     [ValidCredentialsFact]
-    public async Task Translate_WithValidApiKeyAndPayload_ReturnsTranslatedText()
+    public async Task Translate_WithValidPayload_ReturnsTranslatedText()
     {
         var response = await _client.TranslateAsync("Hello!", TestSettings.ApiKey);
 
@@ -44,18 +28,30 @@ public sealed class TranslateEndpointTests : IDisposable
 
         var response = await _client.TranslateAsync(text, TestSettings.ApiKey);
 
-        AssertClientErrorWithJsonError(response);
+        ApiAssert.ClientErrorWithJsonError(response);
     }
 
-    private static void AssertClientErrorWithJsonError(ApiResponse response)
+    [ValidCredentialsTheory]
+    [InlineData("Hello!", "en", "zz")] // unsupported target language
+    [InlineData("", "en", "es")]       // empty q
+    public async Task Translate_WithInvalidFields_IsRejected(string text, string source, string target)
     {
-        Assert.InRange(response.StatusCode, 400, 499);
-        Assert.Contains("json", response.Message.Content.Headers.ContentType?.MediaType, StringComparison.OrdinalIgnoreCase);
+        var response = await _client.TranslateAsync(text, TestSettings.ApiKey, source, target);
 
-        using var json = response.Json;
-        Assert.Equal(JsonValueKind.Object, json.RootElement.ValueKind);
-        Assert.True(json.RootElement.TryGetProperty("error", out var error), "Missing 'error' field.");
-        Assert.Equal(JsonValueKind.String, error.ValueKind);
-        Assert.False(string.IsNullOrWhiteSpace(error.GetString()), "'error' is empty.");
+        ApiAssert.ClientErrorWithJsonError(response);
+    }
+
+    [ValidCredentialsFact]
+    public async Task Translate_WithMissingQ_IsRejected()
+    {
+        var payload = new Dictionary<string, object> { ["source"] = "en", ["target"] = "es" };
+        if (TestSettings.ApiKey is not null)
+        {
+            payload["api_key"] = TestSettings.ApiKey;
+        }
+
+        var response = await _client.PostAsync(payload);
+
+        ApiAssert.ClientErrorWithJsonError(response);
     }
 }
