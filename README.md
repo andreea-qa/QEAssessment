@@ -48,6 +48,13 @@ dotnet test LibreTranslate.Api.Tests                                  # public
 
 Tests that don't apply to an environment (or lack a required key) are skipped with a reason.
 
+To run the tests and log the run at the top of this README (last 20 runs kept), use the
+[`update-readme-test-results`](.github/skills/update-readme-test-results/SKILL.md) skill:
+
+```powershell
+powershell -File .github/skills/update-readme-test-results/Update-ReadmeTestResults.ps1 -Environment local
+```
+
 ## Earlier manual results (before automated history)
 
 ### local (`http://localhost:5000/`)
